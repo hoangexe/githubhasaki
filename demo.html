@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasaki | Sản Phẩm Bán Chạy</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #222;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===== DÒNG 1: XANH ĐẬM ===== */
+        .row1 {
+            background: #2f6e51;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            padding: 12px 28px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .row1::-webkit-scrollbar {
+            display: none;
+        }
+
+        .logo {
+            display: block;
+            flex: 0 0 auto;
+        }
+
+        .logo img {
+            height: 52px;
+            width: auto;
+            display: block;
+        }
+
+        .r1-center {
+            flex: 1;
+            min-width: 320px;
+        }
+
+        .keywords {
+            font-size: 12px;
+            margin-bottom: 7px;
+            white-space: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .keywords::-webkit-scrollbar {
+            display: none;
+        }
+
+        .keywords a {
+            margin-right: 14px;
+        }
+
+        .keywords a:hover {
+            text-decoration: underline;
+        }
+
+        .search {
+            display: flex;
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .search input {
+            flex: 1;
+            border: 0;
+            padding: 11px 20px;
+            font-size: 14px;
+            outline: none;
+            min-width: 0;
+        }
+
+        .search button {
+            border: 0;
+            background: #fff;
+            padding: 0 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .search button svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .r1-right {
+            flex: 0 0 auto;
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            white-space: nowrap;
+            line-height: 1.3;
+        }
+
+        .tool {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .circle {
+            width: 46px;
+            height: 46px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            position: relative;
+        }
+
+        .circle svg {
+            width: 26px;
+            height: 26px;
+            display: block;
+        }
+
+        .cart {
+            position: relative;
+        }
+
+        .cart .circle {
+            width: 46px;
+            height: 46px;
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            min-width: 16px;
+            height: 16px;
+            box-sizing: border-box;
+            background: #ff5a1f;
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+            line-height: 16px;
+            text-align: center;
+            border-radius: 8px;
+            padding: 0 4px;
+        }
+
+        /* ===== DÒNG 2: XANH NHẠT HƠN ===== */
+        .row2 {
+            background: #bfdccb;
+            color: #1f3d2d;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 12px 28px;
+            font-size: 13px;
+            font-weight: bold;
+            overflow: visible;
+            white-space: nowrap;
+            position: relative;
+            z-index: 20;
+        }
+
+        .row2 .sep {
+            border-left: 1px solid #5b8a6f;
+            height: 18px;
+        }
+
+        .row2 a:hover {
+            color: #2f6e51;
+            text-decoration: underline;
+        }
+
+        .row2 .space {
+            flex: 1;
+        }
+
+        .row2 .light {
+            font-weight: normal;
+        }
+
+        /* ===== MENU DANH MỤC KHI RÊ CHUỘT ===== */
+        .category-menu {
+            position: relative;
+            display: flex;
+            align-items: center;
+            flex: 0 0 auto;
+            align-self: stretch;
+        }
+
+        .category-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .category-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: -14px;
+            width: 260px;
+            max-height: min(670px, calc(100vh - 90px));
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: #fff;
+            color: #333;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .22);
+            border: 1px solid #e5e5e5;
+            z-index: 1000;
+            white-space: normal;
+        }
+
+        .category-menu:hover .category-dropdown,
+        .category-menu:focus-within .category-dropdown {
+            display: block;
+        }
+
+        .category-dropdown a {
+            min-height: 44px;
+            box-sizing: border-box;
+            padding: 0 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            color: #3d3d3d;
+            font-size: 16px;
+            font-weight: normal;
+            line-height: 1.25;
+            text-decoration: none;
+        }
+
+        .category-dropdown a.category-heading {
+            font-weight: 700;
+        }
+
+        .category-dropdown a:hover,
+        .category-dropdown a:focus-visible {
+            color: #fff;
+            background: #ff6500;
+            text-decoration: none;
+            outline: none;
+        }
+
+        .category-dropdown .arrow {
+            flex: 0 0 auto;
+            font-size: 23px;
+            font-weight: 300;
+            line-height: 1;
+        }
+
+        /* ===== DÒNG 3: XANH NHẠT NỮA ===== */
+        .row3 {
+            background: #e8f3ec;
+            padding: 12px 28px;
+            font-size: 13px;
+            color: #6d7f74;
+        }
+
+        .row3 a:hover {
+            color: #2f6e51;
+        }
+
+        .row3 span {
+            margin: 0 10px;
+        }
+
+        /* ===== DÒNG 4: KHOẢNG GIÁ ===== */
+        .row4 {
+            padding: 22px 28px;
+        }
+
+        .price {
+            width: 250px;
+        }
+
+        .price h3 {
+            font-size: 16px;
+            margin: 0 0 12px;
+            color: #333;
+            text-transform: uppercase;
+        }
+
+        .range {
+            display: flex;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .range input {
+            width: 50%;
+            border: 0;
+            padding: 12px 10px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .range input+input {
+            border-left: 1px solid #ddd;
+        }
+
+        .range input::placeholder {
+            color: #aaa;
+        }
+
+        .apply {
+            width: 100%;
+            border: 0;
+            background: #1f5a3a;
+            color: #fff;
+            font-weight: bold;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .apply:hover {
+            background: #17452c;
+        }
+
+        .filter {
+            width: 250px;
+            margin-top: 26px;
+        }
+
+        .filter h3 {
+            font-size: 16px;
+            margin: 0 0 12px;
+            color: #333;
+            text-transform: uppercase;
+        }
+
+        .filter label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .filter label:hover {
+            color: #1f5a3a;
+        }
+
+        .filter input[type=checkbox] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: #1f5a3a;
+            cursor: pointer;
+        }
+
+        @media (max-width: 1000px) {
+            .row2 .addr {
+                display: none;
+            }
+
+            .row1 {
+                gap: 18px;
+                padding: 12px 16px;
+            }
+        }
+
+
+/* ===== POPUP ĐĂNG NHẬP ===== */
+
+.login-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    position: relative;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.login-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: #777;
+}
+
+.login-box h2 {
+    text-align: center;
+    color: #2f6e51;
+    margin: 0 0 10px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.login-box label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.login-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 17px;
+    outline: none;
+    font-size: 14px;
+}
+
+.login-input:focus {
+    border-color: #2f6e51;
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap .login-input {
+    padding-right: 55px;
+}
+
+.show-password {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    border: none;
+    background: none;
+    color: #2f6e51;
+    cursor: pointer;
+}
+
+.login-forgot {
+    display: block;
+    text-align: right;
+    color: #2f6e51;
+    font-size: 13px;
+    margin-top: -7px;
+    margin-bottom: 18px;
+}
+
+.login-submit {
+    width: 100%;
+    padding: 13px;
+    background: #2f6e51;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-submit:hover {
+    background: #22543c;
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #999;
+    font-size: 13px;
+    margin: 22px 0;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+}
+
+.social-login {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.social-login:hover {
+    background: #f5f5f5;
+}
+
+.google-btn {
+    color: #444;
+}
+
+.facebook-btn {
+    color: #1877f2;
+}
+
+.login-register {
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    margin-top: 15px;
+}
+
+.login-register a {
+    color: #2f6e51;
+    font-weight: bold;
+}
+
+    
+/* ===== KẾT QUẢ SẢN PHẨM + GIỎ HÀNG ===== */
+.row4 { display: flex; align-items: flex-start; gap: 32px; }
+.sidebar { flex: 0 0 250px; }
+.results { flex: 1; min-width: 0; }
+.results-head { font-size: 15px; color: #333; margin: 0 0 14px; font-weight: bold; }
+.results-empty { color: #888; font-size: 14px; padding: 40px 0; text-align: center; border: 1px dashed #cfe0d5; border-radius: 8px; background: #f7fbf8; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.pcard { border: 1px solid #e5e5e5; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; background: #fff; transition: box-shadow .15s; }
+.pcard:hover { box-shadow: 0 3px 12px rgba(0,0,0,.12); }
+.pthumb {
+    height: 170px;border-radius: 6px;background: #e8f3ec;display: flex;align-items: center;justify-content: center; font-size: 44px;margin-bottom: 10px;overflow: hidden;
+}
+.pthumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+.pbrand { font-size: 11px; color: #6d7f74; text-transform: uppercase; letter-spacing: .4px; }
+.pname { font-size: 14px; font-weight: bold; margin: 3px 0 6px; line-height: 1.3; min-height: 36px; }
+.ptags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.ptag { font-size: 10px; background: #bfdccb; color: #1f3d2d; padding: 2px 6px; border-radius: 10px; }
+.pprice { color: #d9381e; font-weight: bold; font-size: 16px; margin-top: auto; margin-bottom: 8px; }
+.add-btn { border: 0; background: #2f6e51; color: #fff; padding: 9px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13px; }
+.add-btn:hover { background: #1f5a3a; }
+
+.cart-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 9998; }
+.cart-overlay.open { display: block; }
+.cart-panel { position: absolute; top: 0; right: 0; height: 100%; width: 420px; max-width: 100%; background: #fff; display: flex; flex-direction: column; box-shadow: -4px 0 20px rgba(0,0,0,.25); }
+.cart-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: #2f6e51; color: #fff; }
+.cart-header h2 { margin: 0; font-size: 18px; }
+.cart-close { border: 0; background: none; color: #fff; font-size: 28px; cursor: pointer; line-height: 1; }
+.cart-body { flex: 1; overflow-y: auto; padding: 8px 20px; }
+.cart-empty { text-align: center; color: #888; padding: 50px 0; font-size: 14px; }
+.cart-item { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid #eee; }
+.cart-thumb { flex: 0 0 52px; height: 52px; border-radius: 6px; background: #e8f3ec; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+.cart-info { flex: 1; min-width: 0; }
+.cart-name { font-size: 14px; font-weight: bold; line-height: 1.3; }
+.cart-price { font-size: 13px; color: #d9381e; margin: 3px 0 8px; }
+.qty { display: inline-flex; align-items: center; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; }
+.qty button { width: 28px; height: 28px; border: 0; background: #f3f3f3; cursor: pointer; font-size: 16px; }
+.qty button:hover { background: #bfdccb; }
+.qty span { min-width: 34px; text-align: center; font-size: 14px; }
+.cart-line { text-align: right; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; }
+.cart-line b { font-size: 14px; }
+.cart-remove { border: 0; background: none; color: #999; cursor: pointer; font-size: 12px; text-decoration: underline; }
+.cart-remove:hover { color: #d9381e; }
+.cart-footer { padding: 16px 20px; border-top: 1px solid #eee; background: #f7fbf8; }
+.cart-total { display: flex; justify-content: space-between; font-size: 16px; margin-bottom: 12px; }
+.cart-total b { color: #d9381e; font-size: 20px; }
+.cart-actions { display: flex; gap: 10px; }
+.cart-actions button { flex: 1; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px; }
+.btn-clear { background: #fff; border: 1px solid #ccc; color: #555; }
+.btn-checkout { background: #ff6500; border: 0; color: #fff; }
+.btn-checkout:hover { background: #e55a00; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1f5a3a; color: #fff; padding: 10px 20px; border-radius: 24px; font-size: 14px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 10000; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (max-width: 800px) { .row4 { flex-direction: column; } .sidebar { flex: none; width: 100%; } }
+</style>
+</head>
+
+<body>
+    
+
+    <!-- ===== DÒNG 1 ===== -->
+    <div class="row1">
+        <a class="logo" href="https://hasaki.vn/" aria-label="Hasaki.vn">
+            <img alt="Hasaki.vn - Tiết Kiệm Hơn. Mọi Lúc."
+                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAABoCAYAAAC+EYROAAA2U0lEQVR42u1dZ5hV1dV+150BpEgvgmIjiijYYxd7IXajRoiIIhY0don62WtEo1iIFTuCoibRaKwxagQsKApCREFAEFSU3mHm/X7sdcLmcPo9596Z4bzPc5+Be3dva6+1VwFy5MiRI0eOHDly5MiRI4eB1NaGk6wAUAGgYPWjGkAVgCoRYT69OXLkyJETpLSITj0AbQF0ALAVgK0BdAbQEkBDAI0AVCpRghKj5fpZCGAygJn692sAs0VkYT7tOXLkyJETpDACJEp0dgewH4CuALYA0BxAvSKLXwRgNoCxAEbp50sRWZ4vgxw5cuTICRJIFgBsD+BwAIcB2AXAhiWoeiWAiQD+BeAVAB+LyNJ8SeTIkSPHekaQSLYEcBSA3gD2BrBBOekigC8BPA1guIjMzJdGjhw5ctRxgkSyA4CeAM6EeQ+Kg2qYt6HFABZY/6Z+CjDvSu0ANNVPXEI3C8AzAB4VkUn5EsmRI0eOOkaQSLYDcDaAswBsHDHbLwC+AvCp/h0P8w60EMBSAMtFpMpVj8CI/JrCvD1tAiMS3BbAjgA6AWgSoe65AIYB+IuIfJUvlRw5cuSo5SC5AcnTSX7DaPia5H0kjyHZUdW702pLA5LbkuxL8q8kf4zQnjkkbyHZOp/NHDly5Ki9xGh3kv+OcOj/SPJxkoeRbFrC9m1G8hyS75BcFdLGL0ken89qjhw5ctQuQtSI5FUkF0Y45C8kuUmZ21tBcn+Sw0kuDmhvNcknSW6Wz3KOHDly1HxitDXJt0II0QSSZ5eSG4rR/h1JDg3hmKaR/F0+2zly5MhRc4lRD5LTAw7yWSTPJ7lhLejLISRHBfSliuRNJCvzmc+RI0eOmnWAn01yScAB/gzJrWpZnxqTvJrkooB+PUqyYb4CcuTIkaP8h7aQvIbkap8D+3uSfWp5H/ch+UkAURpBskm+GnLkyJGjvMTo9oCD+p3axhUF9LWlKjT4YRjJBvmqyJEjR46aR4weq2tcg2rj3RDADT6Qpt1UjkRzVKhl7W1OsjPJfUkeqH+7kGyhRt61bfzr5XsgR1JIEQvvBgDX+vx8C4Dr3F4UrLxtYbwmbAWgBYwn7wUApsH4lJssItUl2DxbwngU3xzGswMAzIfxCD7eL1QFyVMB3A+gscfPN4nItSVoezcAB2JN6A0HFQCWAHhKRJakXOcBAHYAsFrXjhOLSgB8D+D5csahInmHzmdPEZlfgw/tbWH8OO6t7W0LE05FYFxgLQXwM4ApAN4D8DqAz0VkVQ0nRg0BvABgmc7BqjK1owJALx3XamtfOOP7iYi8l3Kd9QGcBqC161y147UJgJdFZGyUC7/voZ3HeltnsPqolpmXnc41QYcoyftJzgjgrBaq2njvLJQFVFGhN8nXSc7zacMqtZG6iuSmPuUcR3K+R97VpVAJJ3lFwBiuUGKbdp1DQ2zK6pdxTe5Icpm25ZQaum+6k3w2gn2eG8tJfqCKQ21r8LlwvKWBunsZ27EhyalBClYZ1DkwwjwuI7l/hLI21fPpPZLvuj7/JrlrToXW3lQLfAb8Gp88bUjeFZDPD++lubBJHkTyo5htmEVyAMkNPMo7xkez8CeSXTKeh6sC2jyf5BYZ1PlEQJ1jykyQnrLa8r4Gd6wpe6aTirBXsHhMIXlRTTOdIFlfiaaDp8tMkCYFjOGTKdd3iV7Gwy4Vx0csb7sQO8geOSUyA7URyYk+g3SLT57dSY4vYgMuINkzhbafG6K+HYbX1VO5u9x+PtziW15ELMW5uK6GEaRPykUElPNe7OJSj6ghe+Y4kjOZPsaQ7F6DzoajXPtgEcmuZWpLU/WJ6YcnUqzrBJIrI8zXxXFEuiEmNIfnxIgsBIhsnvR6TCa5i6p9F4slJH9bRNv7RbjBRMFoL5EJyT/5pB9QRoK0eYkJ0sflMhJWMbAbb5b7cV1vziuYHeaTPKsGnA2VKk5y4/4ayiE9llI9O0d00DwoZrnb5QQpfJDO9DnUR5Fs4ZG+fciiiIufSXZO0O69i+SM3HjOfdCpZtHLHml/SdLmiP26JuSg2iyDOp+saQSJ5A4+/gdXkNyjjPvlOpYG1SSvLfPZcISPlODncvh9VIL0VcCYDUmhji0iRjAYEVeUHYEgHVZX6Uwh4gBtDOA6rKuV9xOAM0RknpubAnAbgK1TbGsrADfFUetVtfNBiBb/KCpOAvB7+wvVJjoXwGRX2pYAbshIfbccKsE1UZ33AnhrO9YH0L9MB/RJAK4pUXWia+yqcnFHAC7xOUtaAehXjmbpJ6s+NwTwIIBfhSQdA+BcEVmZQf/Wa+7oMZ+bWS+f9AcH2OoUg5Vx5OYkT87oVvqNhmB319fDQ0SzMosbTZlEds8E1PlRqUVkqlkXdJNcXGqNJFVgmB1Tg26shl/5oyosDCH5aYSQKG7fimeU4Ww4yoc7cvADyfYlblMTkv8NcvdVZPmDI8zHd0kVm0h2DVnXh67PxOgQn40x1O/mr2KtrPBAxHYLyRczbEd/n3q93jNGpu3FgeT1ZSBIQ0Pe1wolXpsPR5inp0vYnooYa24JyYdU6cdLg7OBuqx6MMA8wUtEtlUJ+1uP5NsR2jWghhGkIUWU3T/Ce/R8tdlLWkc3kktzgrTuwNRX1WuvgHpb+on3NMpqHBl4HEwg2ShC21vqLSUrjPKSDasmopdWVd+U5+aGMhCkp0PGQ0q4NrtGfBtcRHKHEl7eqiK06aM45gyqdTU84rp8qoRzcGTE/n5LslUJ2xX2hvRwEdzg0pC+rlLDeWRIkNbbN6QjAXiJyAaJyLc+efaCsVYOwgoAzwLoC+BgAEcD+BOAmRHa3FZl02HoCKBdhHRTANwM4Ahty7kA3o2Qb3sA66hWi8gPAP7skf5Cko1LLEdPG9U1SK59PqK9DTaBeWcqBfpE2FOvAjhCRD6KWqiITBSRnro2V4QkP4HkzqXgjgBchmjv0FvA9e5aAkiaa5XkTgAeh/GoEYQbROQp5Eh9wRVUddaLQ2kekO/WCGKF3/jk3SyCCGAhyU4R2n9AhJvbcB/bovrqCSHsHeyYgBvaBI/0v0txfsJEdllo2QWpfY8sFYdE8leqwRjHlm3rjNvUOoKJw9tBeydiPadaHin8MLAGcYO2J4+mJVofYWrfD8Usrz3JzyP08cE0xNYROKQ6q/YdNHg7AdjX42ZxY4ifsE4hN+wrROSfPjfB6QB6w/i0S3r7cRD2wD4SRkNwlkc7VorIbQDuCSmjjU8/FgG40+Onfik+/DOFMUrz1ikoneZffxgNxqhoqtxFlugKIOjx/mcA5xTrY09v32Fq3seTbJbhgS/KdcY5fLcDcEINkRBIjL5WwvitDBP7vgHg0pR8cDKt9tclgnQKAPdj6ycAXgopM8g7wSQAw0I23GwATxUxWVEnfJCILA1JNxjG6WuS8XsewETXd3sD2LYWEwcp9ybRt8veCbL2zuJdzUWQgsZguIhMTqmu+3QvurFM19wYGIfFWWEPGPF2XFxcQ1wexSGk1wE4NiTNfwGclqIz43JcNmsuQSLZBsCJHj89ISLLQ8oMknF/FoEIAMDojPu9GMBnEdJ950FU3AcAArgkN2FtCKBnSn2QMizamrAR+vpxpiFoCeDsDNsV9q45I7VJMHvwKgAvwtjDnA/jPXw3ALuJSE8R+TmjC0EBwOUhF88gol2qYJ1FX55I9gbwfyHJfgHQV9+OawL3Vyc5pKMBbOz6bjqMa/kwfBHwW1RxxeoUJiQoTVWEOqDhM+YHlDE9pIhhMMbDNo5NSblBatB6yZIrsw+ITRBsaFkNICjkQb8MuaQw48ffp+lwV0TeEpETRKS/iAwWkVdE5Mu0Q454YB8YBaCgvVUV8PuAEngslxTW2l4wIvtCyIX0dBH5sMTtX38IksqHvfzG/VNE5kQoc0zAb5tmwFInmTSJUodqEvndxufBaOgFHRozALjfyzrrTTbLRcs6umjPQrDm5EswHkL80BrZvSV9HfL7DgDeI/lndWdV66IL69lwIYAgF1GPAngs5Aw4p8wcUlg/2wB4GCZWWxCuEpF/lIEDqkYdhdeh3BHA7h4D9FLEMscEcA67e2m1JSBIksKCjFJGF/i/+YwBEIVNf861wAoADsp40bKuLVqNS3VWyM38bv3MCuFU2mXQxLEwgRGD0AbApTBmBSM1hMiuWcT9ygh7wZiC+GEhgDtgTDiCpCFn6KFfE9dZIyWo24UkvV/XWo6MCdI+WFeDaSqAjyOKEn7x4AoctAVwZgo3BCbsW1wMAOBnhPu0X0RcF0br+NnYLwVtuzCCtCyD9VJVxrV6UQh39BaAkSIyV2/pfugA4NQM2jcNwDsR01YC2AXG/m0kgNFqLrFbliFLUsC5MD4C/TBMRCaLyFQAT4dwSVkGsQy7bAaJ628NIbrOWhuQYeTW9VbLzov13tPjuw/dDlRDMBhGS89Lo+YSkh+JyOs1lWXXm9JpAZsmirahQ6AXkBwJwPZs0U035dSM+t4EwHUkf8Qa8WSF/qVr0Ve5NkBBP5Wat8pKs1s5FqnGdjo15IAZaF0QBsOEk+7ok/4PJIeqRmc6i02kmuSNyv02ipG1Pow4bwcYQ9PxJF8C8CaAcRGVgEoxB7sBCAow9wvWNnW4W88AP7HXeSSfFpEFZejOjiTPsc4JUYnCljAKIkH4AkCfjOclD1Gui64+yc88DLF6JyjrygDDrrkao2gDn7yHhhh9bhmh/kOTuNYh2VCNYpcHOOzcM+ZY9PEo58gi5+oG1ixk5lw1QiiHNzxCgtwYkufqjNp6akrhTlaRHKextvYrt7o0Tej1IAz2yBPmhLR/Rm1tFhKgLylmk+xWgrHu4hNSpc67DnIPxNYem2kJyW0TlFUvxLKf6tH4Crf2EU2o8awJ0mau9F1JXqyRT4M8Kp+VYCx28iBw1xQ5VzfWMIKUSTwkku1IzgiZk0M98nUM8bo9O+J7ZpI2d1ciWZ3S2Faps9B7SO5f6jcnknsGXNCcM2Inj3zbqJeMWF7zUyJI36S8vhexRFGIGR4xdr3xZbcN1vUPNi2JaEljBJ0DICh+/c4wD6BXuL6vDhHFScoLoB6MzdBdAPzCFVQBuFJEkjhmnIJ1/fQVqwJcZ+XILpwCYJOA39+Fx9uNajgGvWNshIxi9YjI+wB6ADgMwDMA5qSwT7eB8Y7wLwAfkLxaLzqZhvxQzbpLAARpBT4nImM9xuErBBu5/wrZ2SWlLfa6SkReLdGal5TmrrkSt+00VEu7hOV0VK6ti17cW+r3lfpd45jl1Vf3X53VTVILP4LkdUhOF5FlCTfmct30NyHYYHZFzMlK+zCuRLDTxJ8A9BOR2xOWvwiA2xltp3KH2K4FHHsbAOcFJKkGcJeI+D1SD0Gwp40zSLbO5EQRqVZboVMA/Fr3wdsAin17KOhF7iYYhZl/kTxPbbSywJ4wRrd+WA7jOcIP94TMwR8y4JKyeIPZoZTe7FPCzgA+gnnz/gjAE3HPHCVib2kZn+ia215/bqcXwidjKuNsA2AUjKbyJzDvvZ4EySvc9n+L3JirReRaAAfAeDr20tRaFeOGUEDpPFkvhtHY6i4iTxQxBoRxm+S+oTfPOaRA9IOHR3UL78P4EPMb968RbhNzSubXXZHpIvKoiBwCoxhyGYD/pECcGgDYD0aJ42OSd9q3zZTQPwl3ZPV9MoCgvbMlstF6TBt9YTxUlOQultLeHw0TxbohjPLMwTBun+LgLKULjfUzVomJfR7/FsA9MYhdAUAzGGlcA1iam26C5HXL+j6lTTkaxgNEdxhbhXcBzFYC5SYGQR2rANCBZFuSrTTuUUv1ttxW3xzCQlS41SqdNhDG4PVDGB9We4tIPxGZlMIQuG2WmhVJkOq0Jo7ezM4ugjty8CCMfYzvhiulwoCITBCROwHsr9zHxXoDnV9k0e1hRGuvkNw4pTnoCuCYgCSLYcTcYbg3pH/nZ8Wppowb/aJklxgSca0tw9omEJWI4T5LJRRnus6cv1gh2WkxGGcp156EAaDdQKfySnjHl1mUphhDqeso69DZxIOlDxrwDQD8TUUFjgGouD5OOj9UuQ70VXobFyWSs/QNLE3M8rjdFvM4HeYaaZTewG117+qAfF62D2518F3hH+sqbe8QpwIICqHxHvzt3dbikkg+C3+j2i4AegF4qKQnitkL4/Rzt0Z6PQzAcTCG6UndS+2lt9Ve1sGRFOfD23TDwQgRGRehr9+SfEwJph+X1AfeHvKzwAIY4/1Ka7+s1vMvKOJuPQD3kZwkIp/WkrvdMzrujqThtyQHBXG1FnpibdOJDwH8PWDPX0nyRxEJi5Igoec9yUY+MXyOL8Pt+NCMNcLmpHWLjNGnIzw0p/Yuorwb4mgRptSHZwLq/DCtNzHldqeEzOFZ+mjbyvVpaX3aaATfI0iuCChrfJQoxCVaJ6IP0RdqtOaFCdf4sUW2o7OuoyC19BN1fNvqnLW2JBWOtKINyRYajn1JiMZdi5TGMEzL7hl9WG+onwb6QN+S5LsRYzu1y3ANhGnZ9YhZ3hWu/EMj5GlE8gtXZO+erjTtPTRZV4RFzCW5s0tr8/J1OCSl/l63snnl2JclKL/UIq9FWqe45KhJEeY1IYs3plK5I+qDtQ2JPcUnMJ6YxTWXdK3pCk0TpJLeFcBJCH7rKBXnRBgP8xNJ3qc39oNgxN17hXAsNk503Wbj4qKQ9Vmh4tCVWNt4WqwxFxdnHvQW9SuVUtxRArFWtQ/3OJfk2TDKJ0FKItsBuJdk7xS40CR7N+7Z9TSMaNhxanscyW4iMj4gz0EwBvwOxkVcT/UBPEBygYi8FLf99iZ1rPndGVegbqLUBGmZbswK16bO7GwrcZmpEHm9JUdxvpn2DfUSks8l1SjNUKw3ST/3q73eMSpK2T4k+1Yk6yURPWt03V4R1kLa2nH9SQ6J6RUm1bUvIpNIngvgryGXmJNgxPAX1/SzS0S+JzkCwB/0q0YwShoX+8x/BYybKHscH/TYG34az40ADCH5g4h8FKethZADRZBtoK+g21ddQ/2UiUQ5XNSXgoifobflUqMbvL3c1xiIyH81kvGeMIoCQWgYcqAG4TyYKLulxhYATi/3ga4evK+PUM4F6mKsNlymH8HaWp2/DwjFsguAA63/T4FxEu11Bvn5DG0NYJi+jXpJWugleSm4vvQSAzUrw4AXSlB+ocR9auZR55IatmjLy7KSzZFtEL0oXFKTFPrRTL0UHK0GrA8ncb8VcGAuhVHsCcIShMdo8mr7NiivGvYFJfAEHmVv3AZgRIRz5B6S+5dYuiEJ1sw415ppE0D8z8TaTnTv9eFa3RySm4PaUolSh6jSFPuArILRXHOjTYYHUAN9/Nww5oCv0s22CkY7ZrX+f6X1PeMQJEuNPCvurLVHH+ZltKlqazykXmXijhzsBKPllmQt11dFk1dgohE7Dnhv0g0+iGTHFNu6TcjvsyJ6o3fjfBRnjlAsNkOyEPVxEDouOnbnwdiLBaEpgKdIdi4ls5ww32NY29N5H3ewROVobKfSMwA8G7Edr8F43rGxK4DhUY2f7UN5JbwtqlNdnKqV05PkEBg1wrEAro2xYBbCxLjfw+Ozu/X30hhtqgcTDvpTGLcsd6hDyzR9s7X3uMHOr2UcUGZKDfp2dFENIIoXFuEr7nCYaKpbYl0TilYe6zzpWNWDeUcKwhcJyt0WJTAUjkIUi+SSwi5kkQi1hoHvBeDLkKQdATyTYiTcrKIv/wdrG7VuhnXfCk/F2oozT4vITxHLXwXgahhlFxvdATxsBaWkHx2qtAZ/Fcn5WREkkq1gHsrOwroaLG7uYXXIYvpCRL6PIP6JM+EtdYI2U6J2CYD/kLwXwN9SiH3iJkiLUZyNVzkIEjPcRL9DsA2IM/e2pqJ98IhHO2wNL7vtQdpeu8BYtMeKBCoiK0k+ieAQHaeR/EBEnixyHs7UTR50MLyVoNxzEf52tAprtOfoQwBsm0D6rJWgt+nN9aC8pwzr2D2vM0n2hfEI0iJk3TxI8qQIxtplgZ7xj7rWzukkHxGRJarKbovx5iFY89T9FlShYVgu0vP0JOu33wL4Ts/Vaj9Oy80BeDmB3Kro2SePgwl8tU0ETi3sJl4IOVD8+hZ0eBLrytsLMG5Z9gMwguRl6rAzSf/FQxQ1B8E+vrJi27MkVkw4Ps0Rrq10nRIJR9zqEBtnUzjf23Nb7SJIjmX5EQAGBtR1CcnXE2io/RVGFX3jgDU5mORKERmecKzOAPDnkGTjlNuPU+5WCNes+wOAD2CUjqpdBKnatXcKIQfZMTCq+37oT/JxEVlYAw7yT0heimA3VIAR916vXEKWBLOYy+hfYVxXOSrd2ytn/yKMuYW9dl8VkW9i7HnqeK3QqAhtYFzGObiY5BSPy5L4LcorfcIKJH5X0Vg2K0MMzUa48hwYkHYhyU4R6o0cfkKN4iaEtHEiyV8nHIOGakxn47kiifzVAW2dpyG/0xarPZmFYSzJ/iFj/1Wa7n3U6G9iQH3VSV38k/y/CIaVK0jeFMLFu8vdnOTjalAdhisStHtQSJkj0xRhk2wSYc9dkLDssHhIDycoU0jeGzFUyO+LHJuuWYafUKNrG6+pQfMk67uVYXHfSHYg+aOV53mP3z911bWU5G0ug+8r/TiTyR71boqEig0a8+f6APZ8BYwLmDhu3aOKhiTkhlbtEgU9DuN91g9dALzgjt0UER08bs3/RbaQ2lCmHsphUTofEpE0XVgtBfBASD8H6FtNXDyIdR3pulFfb9H/IXm+RsT1G58tNZjgBzBekcO0QyfDqPjGmYPNQ7gjArgzTVGUiCxGuKugCzJwFgsk0LBVkf0fYSL5hpU9yCs+VA3C066zfn9dt1tb370J4OOY50HBNWazdF1Nsb5uCOOktolXOe6JmekhLmsDby/gUcR01wUkeRXA/iKyv4dMPWs7pLVYTRGhiPwZwN4qzvHz87QpjAv3uDYa22Pdt7gvi+xDdUYsfalxCoJjQ00FMLQEm9KNA3UtxD245urBFeXw7gpjT/QpyfdJPkbyZg2+OITk+3pJuilADOjGLSLyS8xmn4c1Vvxe+DjmpTEqng0h3p2QXAU99cuThtM5I8LebaPnRNsizqcsRZBzYXzcOdgAa9vgVQEYFFFL0x7nSo+6JsG8D/8UkK/gR0TakJxZrAhAfVhNDWA57wxi/0n2CMi7IGLE2MMCyvg5yJedqoC/EZD/ppjjcb9HhM2iAvR5+Kdyh4jPwpfdUwF1jiZZiFleMxXHBeGizG4l64ouvMSQDRKWPaAMUXsHJ5iDLdS3Y5D48sQM5+DikD59HUe0aa2rIF92Q4ps8/YkZ0WYj5djxglyyt8uRGR3SEj+AsmNg8ZNRcA/+5T/ThTxrNbxk93fkPPYzy/jNX4s1hwYGwo3Do4ZnOo8GE0ZL7wC4PIQ9j/sQbTYG0Sg2E/VHE8LuEGf52OB7DURjQDs6/p6EhJE4S2zuC5sXpIoNfQO4b6nIDjiaLF4HMZvnB92h/HAneQWegeAa0rIrT4JYIC6G4qDs+DvwR0ARqI4n3hR5mBKwO9RlC1KCjUyPQfhbtWOQjSPD6lxSCS3U252IoAxKhIWjz5MA/CCT90PxRDPMorURkTegBHNrw46r7wOmFEe3+0cQGDcA9IK/hbACwH8X4TOhvlMi7LpwjT1CiGLbjaMZqAXWiC6vcZuHiKp95X9LwblcK9USGsT6e3twpBkg1W8kNXBshDr2ky4kfQtCSJyM4xtVZb+IAmjdXdWXD98ykWHhXG/J4NQLPYYzUfwex4AnJmUU83qwiYiLwO4MkLSAWHerxNc7ugznw1hoiQfDqO+3wlGdf5gn3L+gnW9xXwOY9CdBNUhY/YkvG3xGHTAvOOxgVrAGKNGwb7w95Q7OsTDbKnkq1EVI94G4HcgHhZxkxzrIh7VSEceX0ihf+XEOQj2yvAd1pZzZ4VnEPyWtLdu8KQH170wKs5fZtD27wD0EpEBCb1Onx3CHX2GCDGnUsBTMPGJ/LADgJNTPNDTwt1YOwCe3z69l+S+KZ5xfnt7R+Xq3Wl7+azN8R7E57EiLstRxnwggEGu76qCDrVxAL7y+P6UiBbs+wT89kWKHSuWIEXhMH4IECd0QbCLeqi7DDch/wYmtHCWt7xyEKTI9ZFsj3DNusEqQs5a/DIXwY5KBcDlJOsXUccbMMaIt2Ddx90kWAQj6tpPRJ5NKNrZAv5BC/93eKhGYtZzMAfA/SFzcFkMP4NhBElSajeVAw4zQm4G4PEob99FSkdWJujvYCvfNADDY+55iTOuKlK+HGsrKlX7EiSljl430+1hRHdhSOMxfXUKtx+msOBWYW0PuTaaItzvWg+P8XhHVV6LRZhIMguiHkTE44hU+sKowvthGsybSKkwFMFvensjOJR3lLU0T0SuhvHUfQeC3038MFMP7v1EpK++AyQhRhUwFvOtApJ9AuDlEs7BE9o/P3SFedeNinoJ13HceV0Mo3k3OSRpJyVKzSNKPzZIIB2ZgHXV0lci2KD3YxipGAA8mUBDszKi1MZ9rp4L4/1iLULmp0kxDMYXXDtXxefAPHIGIciJXreIndw0ZDKKveE00r59G7JxW4UQnY0C8taHUe5wE9rhKe2FocrNOlbztleCpVg3ZHoaGKYcXrWL8BcAfBvDvVJLAO9ahHU11oSiJ4CHY/jPSuNQmUfyBqzxNG4rzjjcdOeU6voWwB9J3grzvvhrvehtDONeyjEpWAbgR+XSP4N52/04Ja6xEYyo7n1Xf20vGH9K4Z0zzrj8pNpWZ7vWlu0SapOIxa0E8G8YkabjncNxO1WBBH7+Qto+g+TJyrVupHU567lS66QS1YNgvCIEYTbM+2p9a27E+jvBpx3LSZ4Oo0ixG4BfAPxFRN4PaHsVyQf1nHsiZtdXARgP86RTQAzbShFZRPIUAM9rOaG3qME+KtfbhuR7J8SDQFh+IflmSBlbRGj/QSEqmYMilNEnxDK+b0De41Rl1sYHSR/I6xpUNbUQU3sz6zZV6qfC9anMup1WCO1N9dM25Yd8r332vzlw/b9QA+bA6yMJ1piUsO1NrHDuLfVvOw313V7/X69Ebakfcy00T7iGGpDcQD+VCcpoGEkUS3IXV9xzB4+H5PtHCCF4I8j6muRFIURgfkQ7pAND2rGQ5MEB+XciOSOkjON88m5A8iOP9H1yUpQjR44cyW6wL/n44TogIN/ACAZjo9X4tYlVVyc1mA3z1RWVIO0foR0LSF6uN1LRfM1InhSBGC314/ZI9vNIPz6N4G85cuTIsb4Spb18uKT3/SyQSR4ew7J8gjr2e1+9C0TB91FipZDsokQjCn4g+R7Jt0hOjphnvBq9uuttR3K6R/p++YrKkSNHjuKI0vM+B/LVPumbk5ySoXuUt6J4lSbZ2OW9Nm0M9KnX6+3tU5KN89WUI0eOHMURpK6qSOD1BrOfT57bMiQEZ8do+6MZtWG+V8hiFUO6OcrVJI/JV1KOHDlypEOUbgyIEdTWI32HCG8wSTApjjt6kntHjB8TF4M86trYJwbL38uptZQjR44cdY0gNdU3Ey8M81KtJHlWBoSgd8x2V5J8LuU2fKueBux6GpB8xSPtL+rsMEeOHDlypEiUDglQErjVI32B5H0pEoKHk3Aaqv8/IaU2zCV5oKt8IXm3j9v+M/OVkyNHjhzZEKXrAmKmXOyRvoEGHSsWIyL60fNr9w4kvyuyDb+Q7OFR9pU+6R/LV0yOHDlyZEeQGgQYvq4iea5Hnnqq5LA8ARGoJvmAl3p1grbvGiB2DMNYkrt5lHmBxp73St8mXzGB89FGrdor8tHIkSNH0oNkY5LjfA7u1X4RPtVQ9V8RlQyq1dPBb1Nue1sVr82LYZ80kGRrj7L+6NOX2SS75SslcB6OUnuyj9VfYI4cOXIkPlC29TH+dIiJn41SJcnuJG8n+a7aK83RULqT1Th1oPqhy9KPV2cVtb2pmoIz9X1othLbF0ie5xUGXN/GbvHp+zKSv8lXSODYt9fw9itIHp+PSI4cORwkdjyo7oNegL9377sAXBXkMVgd+jWF8RQ7H8CCGB6j0zogGwNoDKAJgOUA5vvFgFEx3O3wd4N/kYjcUwuIQgHGc3JjrPFEvAprh6xwvBQ7qAYwWURWkmwG46V6XJBXbo0HtQ9MKICP1SvyEAA9YQLLvZRin+rDeMsWAHNEZElA2s21bwUA34nICv2+NUwwuM+D3PCT3AjAofrff4nI9zVsfuvBhPeoD2BuWEgBkk0BOCLm70vp5TuDvrfCmtANv8Tti5qV2PlXpti2HQFUisiYiOkrAHTUefy5mOjJqgm9F4ANtV+f1MXb7pFqJOqH1724jFra1wND3qBuqEV9aaZ9WaKak0tJLlZj54UkF7l+W6pKHVurd97XtM8fKnHyJPSu98aRKjI9j+Q+GfRpd+W253q9ZVrpLtU0i0n+0/Kn2JzkKMsbSOOAfr3lcqPVpobN77YqEl1E8pYI6S9Vv44LSO5fi/doQe3+ftTPAzHzb6b7YpZ+DkyxbSerBGWFhoiIkmdjktN0rd5cZP2nWdEH/liXRTA99CDww9TaLJrR8APn6UHthZW1bYL18J0aU7FjGcmtdJMss77v5sWtWNqVr1tOev8R0KYOSvSPTujGfl+rTZf7pDnBUkKZSbKL9Vs3K/8SH3FtI5JPapqnSD6j/36zJr2FqVbpCm3bXRHSX2/1/eBavldHu+axa4z8bsfQR6bYtqFWuc9EzNPReu++q4i6tyb5k+PyrM4b6pPcg+Q3IUoKaYbwLVW/diL5ckgIi9/X0o27G8mDSR6mDnGPtVTjJ+pFowfJI0j+RtM11lvoDfqGeLf7rU/tsu6xDu0mylWN0O/u9DGkvkF//yaJVqUSpCo/P4t6SP9ozdshrt83IPkXHYNrvDYtyT9p/iGqPbqBvjeS5EM1bN06l4Y7IqS/yVrTtZlDquciSCT554h5t/C4WB+VYtv2Ifml2kTuFjHPpiqZiBS/zaeMpsrFV/m97ddVotQpQiykWSTPT0ONO+O+bKyKF0HiyOkkD69D81ehhIgkR0ZI39Lne1Hx2R424VGFlkNVYcWLIP3Z8qLeIEH7bTdRN3vM55f623KSPQPKaRWyxnf24AYPcH9fAwjS8iAnwK70N6dBkJTzvl9FuvuViSB97BEdYKMIee/02ONHp9y+DfW9Lmp6myDdnbDOJrrvdqsN51BlWgWJyBRV074KwAAAXoas7QHcC+BUkvcA+LvGpK8pG7kjgD4AzkRwGPW/AbhERKbVoTtFQ6xRYqgkWU9EVvkRHRGZq3/pWgcE8JHFdWwGoywxXUTe9CoL5tHWeYdpAKAJSSdM+uqIii7EGqWMglV+QwBDAGynvw8QkeEB/frFq1/OGtd0LQBsDqMIMk1E/h1E6AFUO+Xp4dgRwAoA34jIMjenBqALjLLPjwAmFanoUxVx7P7XzZA90lrbXwHgBxGZaf3cFEBfncOnrfkVEam2ymgPYAtt23QR+SGtLQyjfOP0uwJGuaMPgIEhfTpR/1ttrZ+wsWiq66AhgJ+1L6sDsiy21lncNR3rcgmAIlKt56vXvitoGvqUUQCwJUyo+190na+qlSebUuRxEQ1OLyC5cZnbu50a784Mae9PJM+tSWG3UxyDRhaH9FFQqGXlZkb5iRFIbqLjOU7l+IuV87mTZCdX2htJfm690a0i+QXJMRq24+iI7d9L7eD+xyEp1/ewNX8PBeSvVO/wo0he65Nma+UApupb1DJ1+Hu71xrWtT1KRZgdNDTJbG3nUpKfkTzVut3/Qb9z3rkW6fvUnjHnckdLZBdFqcHmkA70SbM7yWdVpLlC52mORoDuYXEAM7XuLjqmT6mJx9Gq8v+42vdVaxnfkxyUxhuc1ucopnxG8gP99wyS7QLyXWi9k75gjcUxPum31Dn9RvNUqULIByT7er2B6vocrXtr3xiSmjlxRHYkf6cKRC/4cWMkL1YTm9u9CBHJU/T3BTpPi7Ttp9bas49kK5K3aqfC8KPK5Q+Jw9IW2b52JHvpg/uiCG18Nc4DaS2crw0sLcLRQYoFJN/WdKN8Np7t9Xy59cDuiDr3sdL/PWTcz43Y/n0skd0N+t0VLo3PJiHiHqf/Izx+P1IPUlrEwvbt+BXJnVx5HraMpT+33lOXuN5Xz3A9qC/Rw9rBHJK7xxTZOQTppgjpbaWGgzx+v1QvFbYiz0rX/wcoYV5N8ipLXOS8Sz6nFwxbScbGu35i4IQE6d8ke1rlXxAg0nLm/R8aLdr3DUnfWmd6RNG28ZyatNj5jrZ+Py4BQborYp7LrTXTzieNo3D0rsf43e8RGXutOHBqYlFrD7qdlFqvjqjN9TXJB0n21ltWg5Ta0VDVYfuRHB7Dt910kmcHcQx1hCA1UM7EUdGuCEjrqH2Pcr0TbWEZTM9V5YBuJLcneYkezFSD6I00TxfVrnvTus32UALTPehm62rTftac/Z8SkOWWkkbHkPz19VZNks+6futmyfK/1zW0la6ny6xD43M7PIqHc+GHVZlkW72Vz7OIdrUStT4kt9E3uGddgSkrI47FLlbfR6iXlO6q+LGv9W9njJ+y6nEre5xsqQvP1HncWT8XubQ1fyR5orMmlGOa4jq4Byq31U25if9av/8pRYL0IcmWFrEZ5xPh+UzLy8yBqsTjqWWnc+dcsOcpAe6uHGlfl0LFk/YeUu8kgZyXR9s6WNpxUZUzLrPe6zfySeNclN7w4OgdfKJzuZ1KvGzlrn3rwoF3oNp9RCVM1FvZpySf0MV/jC6KrfXBr60uupbKkbVTW4JdVTOstx5Ow/WwWByj7gW64DbBegAlSJ/HJEgf2tpoJB+x5u1wHy7G2dBXun57wDo4CgnXlx2na551ez8gQn6bID3vEmGMsG6du/iIqJ2b5CXW97YX+Ac98p3n0tjcwYNrG2mtx04xCNKKhH4bD7HKaWFpz37nJSFQ4jnFMvFo7uI+bG75fI/8XdRTizNvTVIiSB9b4ikHJ7jSb2hFAnhHvzvGSn+Eq+w3rLk62KP+5i4btRN8OKSoBKl9AoJ0aQyC9Lr13WaWFuood9w57f+tGlaofl059Ap6cDwfUUzm5y9voR4OM/VGPl03zPd6k13O5Jiv6r/bYz1CTA7pn1a6gnWbcw6WRwLyPqRpPrBv/MoVO1p2DRO0/+CAOR0SJvtWgjTWEblY33eyLjK3B+QfbnEy4iJIK3wI2VbWPnjdp9xrrX78JuJY7GoRpCrrHW+hZQC7QP+/2CV+O9Qqp2+USM0q+na4qP7W9431jc3hijf0yf836yLTuYg1XE8vSc4Nv0ByIz2cnTXXwNVuB7/zIBxHusbUGac7A9rQzZrTN6z9cWQCkZ1NkKKK7AZYnLyfyM65OL7mwSlWpanuHheVpaxMNW3eAfCOBq7rBeBYANvGKKYCxv3Fhik370sALwIYLiKTsH4i6oOlw8FUWdpT3bDGjVRLkpc5aax8qwE4t7ZOmt5xPVRtlS1Ftn0RgAsAnArgAABnAPgYwMNh+9nVFsC4EnK8NrTVtwhxpakC4His6AKjmTQHa7QWfwTwrUd9cwDMhXFb9ZVPm6a41n5cvAjgem1vlavdFdqXP8Jox7nr2Ev/zgPwekAd/9J5bAdgfwAPWHPizMsXIrLIJ/94PQckhTPJXgcVIvKDuqu6BsCeAA4G8KqK4B3i+QWAV0P2wI4wLrCqAbwWUP8EAGN0HHbQMZmNGJqMRaKQMI3zRvkzgLK5Faos28knMgHAVSRvA9AdwPF6eGye8YTZmAbgbQB/BfCfmqSCXm6GKWI6+3DbyJq34/UThCa6wW1iVQzstjwhIk+QHAPgXQCtANxG8rMAP2L0IUi2yLaPfoLQyNpXBYtgVYfkWxlwAStm/n4QkYkht+qffPJurn9nKVH1w89KcNsB6ECyoBeVgtX+qPOblhcBe7wfgDHl2AhAPyU+3S2Ce5e19/3q76B/l+q54XvpJjlFCVITvajMdrUnzsUv6VkoMfM663yqzuf6RZCsCVykC+RVlVtuD2A3XTDbwNguNU6hqmV6I50EYCSA0QDGFOOwMCdYqLBsKuwD5xXdtKLf08pXpYfvIgALfA6QJKhyHZAQkS9JngdgKIAWAB4ieYjPnNsEyd7Itu3FswBm6L6p1vQOt7RS09r9Wh1jLKP0v6LIcYmCVR6XhMqEdVdEzFdIcBmKMp7UdTCb5NMw9pGHqTZkf613ol5Iw4hFVQwiYV9EVnv0KwlBippnZQSCVO0x7kutuS6ba6HKmnTKicg8AO/p5w594NwMxohua6XiHfTTTMV29a1DYQWM8dkiJT5TAfwA4Bu9wc3MCVAqHJKzOevp2BPAZD3M6gF4WUQeSShqSHog2QSiylpTz5H8NYBLAewM4D6Sp4pIlUd+r8P7G+vffxORETHatDLCOFeHEA5JcJBVW+MYxVu1TThXWP+eqn/b62eyT/7WukcBYIYlxi1EnFf3haWYdVvtMQYA8CCM6Lalckzb6ff3uyQj9Pm3I8ZvCKCza13Y3GYljPgaAGbq+RNUbhiXU4jJOa6IMV62csIEAMfBOARopVzd+k2QPAjUYh2oCa5JL+hgNrD6UG3dvlfaluE5Yi/+qBbidprJKtbZBEBvko97Wa3rg38Dj7AAkazjI94m3W2/FiZcRneYd8tPANwdMhYOJsJYqrcCcDrJ572s2x0lEBehC+OQqq0DNO54h6VjDA5phQ+n+j6Ac2A8MJwIwE8t+0iseRt8y2ccqyISpLQ4JPdZ8i3Jv6rIznkvmQ7guQBRn/3vL5SLaATg9yoF8MLeFrEbaRG7Yt+QouaZpX9bwng/me1ap/UAOPZyDSzx6jj9rg2AwwA84bHGmwFYlOXZWiu9vqpLjOUiskBEftHPPBFZqN/nxKg4ghQmlnDSrXLGWmPuvKDf7wvgOremntqBDAbwGslNfcpskvCiVM/n5geNb9Ufa2Tjt3j4bLP7b7d7NgAnbtNhAG5w2wOp65nhAEaQ7OBzoCU9cApFiN+SiPXsvv0TRtkHAC73UlcmuReAG61b9os+Y1oVYT2tJWZSTxsnqKpxi5jjWOExpvfDiO4dDBORnyPOwxSsUWY4ieRVHuu7M4C/KBe1DGsr0RQSEBdJILL7Xse6Przjtp0Ao6DhHqO3LA74JrdWqO7XNwE856xxVes/XT07pKIKXokcOdZd/JUhG0B8xAO3AzhIRRZXA9hNjUx/hHkPPBHAHpp2HwDDPERjHQHcqd4SdgTwbsRgYvaGb+BxiZlI8lIAj+kt9xGSh4rIVI8NX2HlI8kbYR6pt4TR1tqb5IvKOXVTUYejKToUxtehm7Al5XoKMTiupAeZeBFzEVlA8golMs30MBquhAowSkgnw7zPLQdwuYgsdPWtKsLl11YCsc+k/gDu03/vQvKcCD7gxO9SJSJjSb4AoDdMQNAnQsZb7EuweqDYA8DGAG4GsJ+GVJkNo8HXy+IUb3Ep0FQkFNk5bThKfQCusi5gldYYf6NrczyAT2He4S/UZ48XtF+HKMdb4RZrish8ktcDeEqlHK9pPKlPYJ5LzgGwlUoa7lZO7EYAF2tZmwK4NT9Gc6QCdR30teUHLIrroLc9fuvs4XHZ7YrE63a5uY8vwRcitt+2QwqyE7G9Ov/bcVWlt3HHDutlj3zdLCNVLyxSK3n7hj/Isglp5lGm7Vrndp/29rPq6BFxLHaNE35BPWp4emrQ33tZXjb8fDz28sjX3JrT5yPMSbXtfkkN4h28F2Qbp+krLfdEY728q6hd0rF+3gZIHh/k7Zvkni4XSF52jJe77d60TgcnRpzHTV1upoIwwwo22T0gRt0kXfck+b5HnZd7uHWyjbf7WWlfsn4bmnNIOdLEahVNbQ3zbhIkbnodRpPsUw9OZJJasfcCcDSMXU4jFSWMBTBEREZ75JumIqEr9BbWAEauPSxi+7/Tm2ADGJsjP1ytt8st9Pb5axg7mmoAL8M85H/g0b7xajTaC8BRyhEJjNbdZwCGishnrmxjtMwZ8FYuWAXgHzDq1V/6tPdrnZcq7WMUzIXRHKuPNW8DQRirXNBqbau778NIjgZwCowdTye9ZU+HUUB6VES+9ih3ubajo6bzw+cqMloKY/Pk4DblRhoBuMJDEcWNahUrzdDxrPLoyw8A/h5QxlSdkwp4POyLyGgV9/bUdbAlTMjz6TBe7oeJyHiPcmfqWqiGt02aFxYCGIE19n2OApHzsTmoaQ73JCLvkzwMwIUwqu2ttax3lKvppOP8oUf/BqqPyjN0b7SCURD7EMDDLmnFQP19GYCb8iM0R23gvFqoxXmDmHnalKh9kjBfvbru39BvvEi2UbddlSWqr6KGj0m9Gty2ZupjslWCvI2Vo2wUkKYiTQ/gghw5csTdqO0A/AFGjv5ISAycHHV3HTSAeefaEMBgNVvJkSNHjpIeRPdYsvOT8xFZb9fBadY6uC0fkeJRyIcgR47YWGL9e0E+HOst7LlflA9H8chFdjlyxL8ZN4MxsJwN44yX+aisl+ugAkbRoymAx0RkST4qOXLkyJEjR44cOXLkyJEjHfw/jVtsDZcSCIkAAAAASUVORK5CYII=">
+        </a>
+
+        <div class="r1-center">
+            <div class="keywords">
+                <a href="#">Kem Chống Nắng</a><a href="#">Tẩy Trang</a><a href="#">Sữa Rửa Mặt</a>
+                <a href="#">Tẩy tế bào chết</a><a href="#">Củ Sạc &amp; Cáp Sạc</a><a href="#">Loa Bluetooth</a><a
+                    href="#">JBL</a>
+            </div>
+            <div class="search">
+                <input type="text" placeholder="Tìm sản phẩm, thương hiệu bạn mong muốn...">
+                <button aria-label="Tìm kiếm">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="2.4" stroke-linecap="round">
+                        <circle cx="10" cy="10" r="6.6" />
+                        <line x1="15.2" y1="15.2" x2="20.5" y2="20.5" stroke-width="3.2" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="r1-right">
+           <a class="tool" href="#" id="login-open">
+    <div class="circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff"
+            stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+        </svg>
+    </div>
+    <div>Đăng nhập / Đăng ký<br>Tài khoản ▾</div>
+           </a>
+            <a class="tool" href="#">
+                <div class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l1.5-5h15L21 9" />
+                        <path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3" />
+                        <path d="M5 12v8h14v-8" />
+                        <path d="M10 20v-5h4v5" />
+                    </svg></div>
+                <div>Hệ thống<br>cửa hàng</div>
+            </a>
+            <a class="tool" href="#">
+                <div class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z" />
+                        <path d="M8.5 12l2.5 2.5 4.5-5" />
+                    </svg></div>
+                <div>Bảo<br>hành</div>
+            </a>
+            <a class="tool" href="#">
+                <div class="circle"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z" />
+                    </svg></div>
+                <div>Hỗ trợ<br>khách hàng</div>
+            </a>
+            <a class="tool cart" href="#" id="cart-open" aria-label="Giỏ hàng">
+                <div class="circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" />
+                        <circle cx="10" cy="20" r="1.4" />
+                        <circle cx="17" cy="20" r="1.4" />
+                    </svg>
+                    <span class="badge" id="cart-count">0</span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- ===== DÒNG 2 ===== -->
+    <div class="row2">
+        <div class="category-menu">
+            <a class="category-trigger" href="#" aria-haspopup="true" aria-label="Mở danh mục sản phẩm">☰ DANH MỤC</a>
+            <div class="category-dropdown" aria-label="Danh mục sản phẩm">
+                <a class="category-heading" href="#">Sức Khỏe - Làm Đẹp <span class="arrow">›</span></a>
+                <a href="#">Chăm Sóc Da Mặt <span class="arrow">›</span></a>
+                <a href="#">Trang Điểm <span class="arrow">›</span></a>
+                <a href="#">Chăm Sóc Tóc Và Da Đầu <span class="arrow">›</span></a>
+                <a href="#">Chăm Sóc Cơ Thể <span class="arrow">›</span></a>
+                <a href="#">Chăm Sóc Cá Nhân <span class="arrow">›</span></a>
+                <a href="#">Thực Phẩm Chức Năng <span class="arrow">›</span></a>
+                <a class="category-heading" href="#">Thời Trang <span class="arrow">›</span></a>
+                <a class="category-heading" href="#">Nhà Cửa &amp; Đời Sống <span class="arrow">›</span></a>
+                <a class="category-heading" href="#">Điện Lạnh &amp; Điện Máy <span class="arrow">›</span></a>
+                <a class="category-heading" href="#">Điện Gia Dụng <span class="arrow">›</span></a>
+                <a class="category-heading" href="#">Điện Thoại &amp; Máy Tính Bảng <span class="arrow">›</span></a>
+                <a class="category-heading" href="#">Thiết Bị Điện Tử <span class="arrow">›</span></a>
+                <a class="category-heading" href="#">Sản Phẩm Cho Bé <span class="arrow">›</span></a>
+                <a class="category-heading" href="#">Hasaki Clinic &amp; Spa <span class="arrow">›</span></a>
+            </div>
+        </div>
+        <span class="sep"></span>
+        <a href="#">HASAKI DEALS</a>
+        <a href="#">HOT DEALS</a>
+        <a href="#">THƯƠNG HIỆU</a>
+        <a href="#">HÀNG MỚI VỀ</a>
+        <a href="https://hasaki.vn/san-pham-ban-chay.html?sort=top_sale">BÁN CHẠY</a>
+        <a href="https://hasaki.vn/clinic">CLINIC &amp; SPA</a>
+        <a href="https://hasaki.vn/danh-muc/dermahair-c2298.html">DERMAHAIR</a>
+        <span class="space"></span>
+        <a class="light" href="#">Tải ứng dụng</a>
+        <a class="light addr" href="#">📍 122–124 Trần Hưng Đạo, Phường Kinh Bắc, Tỉnh Bắc Ninh</a>
+    </div>
+
+    <!-- ===== DÒNG 3 ===== -->
+    <div class="row3">
+        <a href="https://hasaki.vn/">Trang chủ</a><span>&gt;</span><a
+            href="https://hasaki.vn/san-pham-ban-chay.html?sort=top_sale">Sản Phẩm Bán Chạy</a>
+    </div>
+
+    <!-- ===== DÒNG 4 ===== -->
+    <div class="row4">
+        <div class="sidebar">
+        <div class="price">
+            <h3>Khoảng giá</h3>
+            <div class="range">
+                <input type="number" id="pmin" placeholder="đ TỪ" min="0">
+                <input type="number" id="pmax" placeholder="đ ĐẾN" min="0">
+            </div>
+            <button class="apply" id="apply-btn">Áp dụng</button>
+        </div>
+
+        <div class="filter">
+            <h3>Vấn đề về da</h3>
+            <label><input type="checkbox" name="skin" value="da-dau"> Da dầu</label>
+            <label><input type="checkbox" name="skin" value="da-kho"> Da khô</label>
+            <label><input type="checkbox" name="skin" value="da-hon-hop"> Da hỗn hợp</label>
+            <label><input type="checkbox" name="skin" value="da-nhay-cam"> Da nhạy cảm</label>
+            <label><input type="checkbox" name="skin" value="da-thuong"> Da thường</label>
+        </div>
+        </div>
+
+        <div class="results" id="results">
+            <div class="results-empty">Chọn loại da và/hoặc khoảng giá rồi bấm <b>Áp dụng</b> để xem sản phẩm.</div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+<!-- GIỎ HÀNG -->
+<div class="cart-overlay" id="cart-overlay">
+    <div class="cart-panel" role="dialog" aria-label="Giỏ hàng">
+        <div class="cart-header">
+            <h2>🛒 Giỏ hàng (<span id="cart-title-count">0</span>)</h2>
+            <button class="cart-close" id="cart-close" aria-label="Đóng">&times;</button>
+        </div>
+        <div class="cart-body" id="cart-body"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Tổng cộng:</span><b id="cart-total">0đ</b></div>
+            <div class="cart-actions">
+                <button class="btn-clear" id="cart-clear">Xoá tất cả</button>
+                <button class="btn-checkout" id="cart-checkout">Thanh toán</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- POPUP ĐĂNG NHẬP -->
+<div class="login-overlay" id="login-popup">
+
+    <div class="login-box">
+
+        <button class="login-close" id="login-close">&times;</button>
+
+        <h2>Đăng nhập</h2>
+
+        <p class="login-subtitle">
+            Chào mừng bạn đến với Hasaki
+        </p>
+
+        <form id="login-form">
+
+            <label>Tài khoản hoặc Email</label>
+            <input
+                type="text"
+                class="login-input"
+                placeholder="Nhập tài khoản hoặc email"
+                required
+            >
+
+            <label>Mật khẩu</label>
+
+            <div class="password-wrap">
+                <input
+                    type="password"
+                    id="login-password"
+                    class="login-input"
+                    placeholder="Nhập mật khẩu"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="show-password"
+                    id="show-password">
+                    Hiện
+                </button>
+            </div>
+
+            <a href="#" class="login-forgot">
+                Quên mật khẩu?
+            </a>
+
+            <button type="submit" class="login-submit">
+                ĐĂNG NHẬP
+            </button>
+
+        </form>
+
+        <div class="login-divider">Hoặc đăng nhập bằng</div>
+
+        <button class="social-login google-btn" type="button">
+            🌐 Đăng nhập bằng Google
+        </button>
+
+        <button class="social-login facebook-btn" type="button">
+            f&nbsp; Đăng nhập bằng Facebook
+        </button>
+
+        <div class="login-register">
+            Bạn chưa có tài khoản?
+            <a href="#">Đăng ký ngay</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const loginOpen = document.getElementById("login-open");
+    const loginPopup = document.getElementById("login-popup");
+    const loginClose = document.getElementById("login-close");
+    const showPassword = document.getElementById("show-password");
+    const passwordInput = document.getElementById("login-password");
+    const loginForm = document.getElementById("login-form");
+
+    // Mở cửa sổ đăng nhập
+    if (loginOpen && loginPopup) {
+        loginOpen.addEventListener("click", function (event) {
+            event.preventDefault();
+            loginPopup.style.display = "flex";
+        });
+    }
+
+    // Đóng bằng nút X
+    if (loginClose && loginPopup) {
+        loginClose.addEventListener("click", function () {
+            loginPopup.style.display = "none";
+        });
+    }
+
+    // Đóng khi nhấn ra vùng nền tối bên ngoài hộp đăng nhập
+    if (loginPopup) {
+        loginPopup.addEventListener("click", function (event) {
+            if (event.target === loginPopup) {
+                loginPopup.style.display = "none";
+            }
+        });
+    }
+
+    // Hiện / ẩn mật khẩu
+    if (showPassword && passwordInput) {
+        showPassword.addEventListener("click", function () {
+            const isPassword = passwordInput.type === "password";
+            passwordInput.type = isPassword ? "text" : "password";
+            showPassword.textContent = isPassword ? "Ẩn" : "Hiện";
+        });
+    }
+
+    // Xử lý gửi form ở mức giao diện demo
+    if (loginForm) {
+        loginForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            alert("Bạn đã nhấn nút đăng nhập! Đây mới là giao diện demo, chưa kết nối máy chủ.");
+        });
+    }
+
+    // Đóng popup bằng phím Escape
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && loginPopup) {
+            loginPopup.style.display = "none";
+        }
+    });
+});
+</script>
+<script>
+(function () {
+    const SKIN_LABEL = { "da-dau": "Da dầu", "da-kho": "Da khô", "da-hon-hop": "Da hỗn hợp", "da-nhay-cam": "Da nhạy cảm", "da-thuong": "Da thường" };
+
+    const PRODUCTS = [
+        { id: 1, name: "Sữa rửa mặt kiểm soát dầu", brand: "Cerave", price: 285000, skins: ["da-dau", "da-hon-hop"], icon: "🧴", img: "images/cerave.png" },
+        { id: 2, name: "Gel rửa mặt trà xanh", brand: "Innisfree", price: 165000, skins: ["da-dau"], icon: "🍃", img: "images/decumar.png" },
+        { id: 3, name: "Toner BHA giảm mụn", brand: "Paula's Choice", price: 520000, skins: ["da-dau", "da-hon-hop"], icon: "💧" },
+        { id: 4, name: "Kem dưỡng ẩm dạng gel", brand: "Neutrogena", price: 240000, skins: ["da-dau", "da-thuong"], icon: "🧊" },
+        { id: 5, name: "Serum niacinamide 10%", brand: "The Ordinary", price: 190000, skins: ["da-dau", "da-hon-hop"], icon: "🧪",img: "images/Neutrogena.png" },
+        { id: 6, name: "Kem chống nắng kiềm dầu SPF50", brand: "Anessa", price: 450000, skins: ["da-dau", "da-hon-hop"], icon: "☀️" },
+        { id: 7, name: "Kem dưỡng ẩm phục hồi sâu", brand: "La Roche-Posay", price: 395000, skins: ["da-kho", "da-nhay-cam"], icon: "🫧" },
+        { id: 8, name: "Sữa rửa mặt dịu nhẹ không xà phòng", brand: "Cetaphil", price: 220000, skins: ["da-kho", "da-nhay-cam", "da-thuong"], icon: "🧴" },
+        { id: 9, name: "Serum Hyaluronic Acid cấp nước", brand: "Vichy", price: 680000, skins: ["da-kho", "da-thuong"], icon: "💦" },
+        { id: 10, name: "Dầu dưỡng da khô chuyên sâu", brand: "Bioderma", price: 355000, skins: ["da-kho"], icon: "🫒" },
+        { id: 11, name: "Mặt nạ ngủ cấp ẩm", brand: "Laneige", price: 420000, skins: ["da-kho", "da-thuong"], icon: "😴" },
+        { id: 12, name: "Kem dưỡng body cho da khô", brand: "Eucerin", price: 310000, skins: ["da-kho", "da-nhay-cam"], icon: "🧴" },
+        { id: 13, name: "Nước tẩy trang cho da hỗn hợp", brand: "Bioderma", price: 330000, skins: ["da-hon-hop", "da-thuong", "da-dau"], icon: "💧" },
+        { id: 14, name: "Kem dưỡng cân bằng ẩm", brand: "Clinique", price: 780000, skins: ["da-hon-hop"], icon: "⚖️" },
+        { id: 15, name: "Toner cân bằng pH", brand: "Klairs", price: 305000, skins: ["da-hon-hop", "da-nhay-cam"], icon: "💧" },
+        { id: 16, name: "Mặt nạ đất sét làm sạch", brand: "Innisfree", price: 215000, skins: ["da-hon-hop", "da-dau"], icon: "🧖" },
+        { id: 17, name: "Kem làm dịu da nhạy cảm", brand: "Avène", price: 460000, skins: ["da-nhay-cam"], icon: "🌿" },
+        { id: 18, name: "Xịt khoáng làm dịu", brand: "Avène", price: 175000, skins: ["da-nhay-cam", "da-thuong", "da-kho"], icon: "🌫️" },
+        { id: 19, name: "Kem chống nắng vật lý dịu nhẹ", brand: "La Roche-Posay", price: 520000, skins: ["da-nhay-cam", "da-kho"], icon: "☀️" },
+        { id: 20, name: "Serum B5 phục hồi", brand: "La Roche-Posay", price: 590000, skins: ["da-nhay-cam", "da-thuong"], icon: "🧪" },
+        { id: 21, name: "Sữa rửa mặt hằng ngày", brand: "Senka", price: 75000, skins: ["da-thuong"], icon: "🫧" },
+        { id: 22, name: "Kem dưỡng sáng da Vitamin C", brand: "Obagi", price: 950000, skins: ["da-thuong", "da-hon-hop"], icon: "🍊" },
+        { id: 23, name: "Tẩy da chết nhẹ nhàng", brand: "Some By Mi", price: 235000, skins: ["da-thuong", "da-dau"], icon: "✨" },
+        { id: 24, name: "Son dưỡng môi cấp ẩm", brand: "Vaseline", price: 60000, skins: ["da-thuong", "da-kho", "da-nhay-cam", "da-dau", "da-hon-hop"], icon: "💋" }
+    ];
+
+    const STORAGE_KEY = "hasaki_cart_v1";
+    let cart = []; // [{ id, qty }]
+
+    function loadCart() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const data = raw ? JSON.parse(raw) : [];
+            cart = Array.isArray(data) ? data.filter(i => PRODUCTS.some(p => p.id === i.id) && i.qty > 0) : [];
+        } catch (e) { cart = []; }
+    }
+    function saveCart() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (e) { /* bỏ qua */ }
+    }
+    const money = n => n.toLocaleString("vi-VN") + "đ";
+    const find = id => PRODUCTS.find(p => p.id === id);
+
+    let toastTimer;
+    function toast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+    }
+
+    /* ===== LỌC & HIỂN THỊ SẢN PHẨM ===== */
+    function renderResults() {
+        const box = document.getElementById("results");
+        const min = parseInt(document.getElementById("pmin").value, 10);
+        const max = parseInt(document.getElementById("pmax").value, 10);
+        const skins = Array.from(document.querySelectorAll('input[name="skin"]:checked')).map(c => c.value);
+
+        const list = PRODUCTS.filter(p =>
+            (skins.length === 0 || p.skins.some(k => skins.includes(k))) &&
+            (isNaN(min) || p.price >= min) &&
+            (isNaN(max) || p.price <= max)
+        );
+
+        if (!list.length) {
+            box.innerHTML = '<div class="results-empty">Không có sản phẩm nào phù hợp. Hãy thử đổi loại da hoặc khoảng giá.</div>';
+            return;
+        }
+        box.innerHTML =
+            '<p class="results-head">Tìm thấy ' + list.length + ' sản phẩm</p>' +
+            '<div class="product-grid">' + list.map(p =>
+                '<div class="pcard">' +
+                '<div class="pthumb">' +
+    (p.img
+        ? '<img src="' + p.img + '" alt="' + p.name + '" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\'">'
+        : '') +
+    '<span' + (p.img ? ' style="display:none"' : '') + '>' +
+        (p.icon || '🧴') +
+    '</span>' +
+'</div>' +
+                '<div class="pbrand">' + p.brand + '</div>' +
+                '<div class="pname">' + p.name + '</div>' +
+                '<div class="ptags">' + p.skins.map(k => '<span class="ptag">' + SKIN_LABEL[k] + '</span>').join("") + '</div>' +
+                '<div class="pprice">' + money(p.price) + '</div>' +
+                '<button class="add-btn" data-add="' + p.id + '">+ Thêm vào giỏ</button>' +
+                '</div>').join("") + '</div>';
+    }
+
+    /* ===== GIỎ HÀNG ===== */
+    function renderCart() {
+        const body = document.getElementById("cart-body");
+        const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+        const totalPrice = cart.reduce((s, i) => s + i.qty * find(i.id).price, 0);
+
+        document.getElementById("cart-count").textContent = totalQty;
+        document.getElementById("cart-title-count").textContent = totalQty;
+        document.getElementById("cart-total").textContent = money(totalPrice);
+
+        if (!cart.length) {
+            body.innerHTML = '<div class="cart-empty">Giỏ hàng đang trống.<br>Hãy thêm sản phẩm từ danh sách bên ngoài nhé!</div>';
+            return;
+        }
+        body.innerHTML = cart.map(i => {
+            const p = find(i.id);
+            return '<div class="cart-item">' +
+                '<div class="cart-thumb">' + p.icon + '</div>' +
+                '<div class="cart-info">' +
+                '<div class="cart-name">' + p.name + '</div>' +
+                '<div class="cart-price">' + money(p.price) + '</div>' +
+                '<div class="qty"><button data-dec="' + p.id + '" aria-label="Bớt">−</button><span>' + i.qty + '</span><button data-inc="' + p.id + '" aria-label="Thêm">+</button></div>' +
+                '</div>' +
+                '<div class="cart-line"><b>' + money(p.price * i.qty) + '</b><button class="cart-remove" data-del="' + p.id + '">Xoá</button></div>' +
+                '</div>';
+        }).join("");
+    }
+
+    function addToCart(id) {
+        const item = cart.find(i => i.id === id);
+        if (item) item.qty++; else cart.push({ id: id, qty: 1 });
+        saveCart(); renderCart();
+        toast("Đã thêm vào giỏ hàng: " + find(id).name);
+    }
+    function changeQty(id, delta) {
+        const item = cart.find(i => i.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+        saveCart(); renderCart();
+    }
+    function removeItem(id) {
+        cart = cart.filter(i => i.id !== id);
+        saveCart(); renderCart();
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        loadCart(); renderCart();
+
+        const overlay = document.getElementById("cart-overlay");
+        const openCart = e => { e.preventDefault(); overlay.classList.add("open"); };
+        const closeCart = () => overlay.classList.remove("open");
+
+        document.getElementById("cart-open").addEventListener("click", openCart);
+        document.getElementById("cart-close").addEventListener("click", closeCart);
+        overlay.addEventListener("click", e => { if (e.target === overlay) closeCart(); });
+        document.addEventListener("keydown", e => { if (e.key === "Escape") closeCart(); });
+
+        document.getElementById("apply-btn").addEventListener("click", renderResults);
+
+        document.getElementById("results").addEventListener("click", e => {
+            const b = e.target.closest("[data-add]");
+            if (b) addToCart(parseInt(b.dataset.add, 10));
+        });
+        document.getElementById("cart-body").addEventListener("click", e => {
+            const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), del = e.target.closest("[data-del]");
+            if (inc) changeQty(parseInt(inc.dataset.inc, 10), 1);
+            else if (dec) changeQty(parseInt(dec.dataset.dec, 10), -1);
+            else if (del) removeItem(parseInt(del.dataset.del, 10));
+        });
+        document.getElementById("cart-clear").addEventListener("click", () => {
+            if (cart.length && window.confirm("Xoá tất cả sản phẩm trong giỏ hàng?")) { cart = []; saveCart(); renderCart(); }
+        });
+        document.getElementById("cart-checkout").addEventListener("click", () => {
+            if (!cart.length) { toast("Giỏ hàng đang trống"); return; }
+            alert("Đây là bản demo, chưa kết nối thanh toán.\nTổng tiền: " + document.getElementById("cart-total").textContent);
+        });
+    });
+})();
+</script>
+</body>
+
+</html>
